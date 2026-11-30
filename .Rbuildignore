@@ -1,0 +1,13 @@
+^legacy$
+^AGENTS\.md$
+^README\.md$
+^setup-nix-shell\.md$
+^generate_env\.R$
+^default\.nix$
+^\.Rprofile$
+^\.Rlib$
+^result(-.*)?$
+^\.(agents|codex|aws)$
+^LICENSE$
+^shell-hook\.sh$
+^shell\.nix$

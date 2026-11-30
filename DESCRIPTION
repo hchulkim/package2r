@@ -1,0 +1,10 @@
+Package: package2r
+Title: Template for Porting Software Packages to R
+Version: 0.0.0.9000
+Authors@R: person("Hyoungchul", "Kim", role = c("aut", "cre"),
+    email = "168149812+hchulkim@users.noreply.github.com")
+Description: Provides a starting point for implementing, documenting and
+    testing an upstream software package in R.
+License: GPL-3
+Encoding: UTF-8
+RoxygenNote: 7.3.2

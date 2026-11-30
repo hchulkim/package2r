@@ -1,17 +1,17 @@
-## Setting up the Nix shell
+# R development shell
 
-You may need to add R packages or other software to the Nix environment. Follow these steps:
+From the repository root, run `nix-shell --pure` to enter the checked-in environment. Run every R command there. The shell creates `.Rlib/` for local builds and exposes the packages provided by Nix.
 
-1. Update `generate_env.R` to include the R packages you want to install. For syntax guidance, see the [rix package installation guide](https://docs.ropensci.org/rix/articles/installing-r-packages.html).
-2. Run `nix-shell -p R rPackages.rix`, then generate `default.nix` by running:
-   ```sh
-   R -e 'source("generate_env.R")'
-   ```
-3. Build the updated environment:
-   ```sh
-   nix-build
-   ```
-4. Once the build completes, enter the environment by running:
-   ```sh
-   nix-shell
-   ```
+## Change dependencies
+
+Edit `generate_env.R`. List CRAN packages in `r_pkgs`, native tools and libraries in `system_pkgs`, and pinned Git dependencies in `git_pkgs`. Also declare the port's runtime and test dependencies in `DESCRIPTION` so other R installers can resolve them. [rix installation guide](https://docs.ropensci.org/rix/articles/installing-r-packages.html)
+
+Run the following from the repository root with Nix and a configured nixpkgs source. The first command supplies R and rix just for regeneration.
+
+```sh
+nix-shell -p R rPackages.rix --run 'Rscript --vanilla generate_env.R'
+nix-build shell.nix
+nix-shell --pure
+```
+
+Review and commit the generator, generated `default.nix` and project `.Rprofile` together. On entering the shell, use `.libPaths()` in R to inspect the writable project library and Nix library paths.

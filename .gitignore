@@ -53,3 +53,8 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+
+# Local Nix development environment
+/.Rlib/
+/result
+/result-*
